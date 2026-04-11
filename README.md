@@ -2,6 +2,8 @@
 
 A full-stack URL shortener with click analytics, QR code generation, and custom short links. Built with React and Supabase.
 
+🔗 **Live Demo:** [trimrr.in](https://url-shortner-one-chi.vercel.app/)
+
 ## Features
 
 - **URL Shortening** — generate a short link from any long URL
@@ -124,6 +126,17 @@ src/
 4. Every short URL gets a QR code stored in Supabase Storage
 5. When someone visits `trimrr.in/<short_url>`, the app looks up the original URL, records the click (device + location via [ipapi.co](https://ipapi.co)), and redirects
 6. The link owner can view per-link stats broken down by location and device type
+
+## Deploying to Vercel
+
+1. Push your repo to GitHub
+2. Import the project on [Vercel](https://vercel.com)
+3. Add your environment variables in **Project Settings → Environment Variables**:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
+4. Deploy — Vercel auto-detects Vite and sets the build config correctly
+
+> Make sure your Supabase project's **Site URL** and **Redirect URLs** (under Auth → URL Configuration) include your Vercel deployment URL.
 
 ## License
 

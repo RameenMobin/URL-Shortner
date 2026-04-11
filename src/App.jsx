@@ -7,6 +7,7 @@ import Link from './pages/link';
 import RedirectLink from './pages/redirect-link';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import UrlProvider, { UrlState } from './context'
+import RequireAuth from './components/ui/require-auth'
 
 const router = createBrowserRouter([
   {
@@ -22,11 +23,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/dashboard",
-        element: <Dashboard />,
+        element: <RequireAuth><Dashboard /></RequireAuth>,
       },
       {
         path: "/link/:id",
-        element: <Link />,
+        element: <RequireAuth><Link /></RequireAuth>,
       },
       {
         path: "/:id",

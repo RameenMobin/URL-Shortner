@@ -28,7 +28,21 @@ export async function logout() {
     if (error) throw new Error(error.message);
 }
 
-// export async function signup({ email, password, name, profilePic }) {
-//     const fileName = `dp-${name.split(' ').join('-')}`;
-//     await supabase.storage.from('profile_pic').upload(fileName, profilePic);
-// }
+export async function signup({ email, password, name, profilePic }) {
+    const fileName = `dp-${name.split(' ').join('-')}-${Math.random().toString(36).substring(2, 15)}`;
+    
+    const {error: storageError} = await supabase.storage.from('profile_pic').upload(fileName, profilePic);
+    if (storageError) throw new Error(storageError.message);
+    const {data, error: authError} = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                name,
+                profile_pic: `${supabase.supabaseUrl}/storage/v1/object/public/profile_pic/${fileName}`,
+            },
+        },
+    })
+    if (authError) throw new Error(authError.message);
+    return data;
+}

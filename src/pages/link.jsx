@@ -84,7 +84,7 @@ const LinkPage = () => {
             target="_blank"
             className="text-3xl sm:text-4xl text-blue-400 font-bold hover:underline cursor-pointer"
           >
-            {baseUrl}/{link}
+            trimrr.in/{link}
           </a>
           <a
             href={url?.original_url}
